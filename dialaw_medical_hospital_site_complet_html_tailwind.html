@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dialaw Medical Hospital — Clinique</title>
+    <meta
+      name="description"
+      content="Dialaw Medical Hospital — Clinique 24h/24. Prise de RDV en ligne, services médicaux, équipe professionnelle."
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* animations personnalisées */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .fade-in-up {
+        animation: fadeInUp 0.6s ease forwards;
+      }
+      .glass {
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(6px);
+      }
+      .nav-transition {
+        transition: background-color 0.3s, box-shadow 0.3s;
+      }
+      .card-hover:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 30px rgba(2, 6, 23, 0.08);
+      }
+       /* Animations douces au scroll */
+      .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body
+    class="antialiased text-slate-800 bg-gradient-to-b from-white to-slate-50"
+  >
+    <!-- Header -->
+    <header id="siteHeader" class="fixed w-full z-50 nav-transition">
+      <div
+        class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-4">
+          <img
+            src="https://img.icons8.com/fluency/48/000000/hospital-2.png"
+            alt="logo"
+            class="h-10 w-10"
+          />
+          <div>
+            <div class="text-5x1 font-bold">Dialaw Medical Hospital</div>
+            <div class="text-xs text-slate-500">Soins 24h — Toubab Dialao</div>
+          </div>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm">
+          <a href="#home" class="hover:underline">Accueil</a>
+          <a href="#services" class="hover:underline">Services</a>
+          <a href="#team" class="hover:underline">Équipe</a>
+          <a href="#contact" class="hover:underline">Contact</a>
+          <!-- Numéro de téléphone -->
+          <a
+            href="tel:+221772251675"
+            class="ml-2 inline-flex items-center rounded-full bg-gradient-to-r from-blue-500 to-teal-400 text-white px-4 py-2 font-medium hover:scale-105 transition"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                d="M2 5.5C2 4.67 2.67 4 3.5 4h2c.28 0 .53.11.71.29l2.3 2.3c.39.39.39 1.02 0 1.41l-1.21 1.21a.996.996 0 0 0-.09 1.32c1.04 1.36 2.34 2.66 3.7 3.7.36.27.86.24 1.18-.09l1.21-1.21c.39-.39 1.02-.39 1.41 0l2.3 2.3c.19.18.29.43.29.71v2c0 .83-.67 1.5-1.5 1.5C8.57 20 4 15.43 4 9.5 4 8.67 4.67 8 5.5 8H7c.28 0 .53.11.71.29l.79.79"
+              />
+            </svg>
+            +221 77 225 16 75
+          </a>
+          
+          <button
+            id="bookTop"
+            class="ml-3 bg-red-600 text-white px-4 py-2 rounded-lg shadow hover:scale-105 transition"
+          >
+            Urgence /24h
+          </button>
+        </nav>
+
+        <button id="hamburger" class="md:hidden p-2 rounded bg-white shadow">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            fill="none"
+            class="text-slate-800"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+      </div>
+      <div id="mobileMenu" class="hidden bg-white shadow-md">
+        <div class="px-4 py-4 flex flex-col gap-3">
+          <a href="#home">Accueil</a>
+          <a href="#services">Services</a>
+          <a href="#team">Équipe</a>
+          <a href="#contact">Contact</a>
+          <a href="tel:+221772251675" class="font-medium">📞 77 225 16 75</a>
+          <button
+            id="bookMobile"
+            class="mt-2 bg-red-600 text-white px-4 py-2 rounded"
+          >
+            Prendre RDV
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="pt-24">
+      <div class="relative overflow-hidden">
+        <div
+          class="h-96 bg-cover bg-center"
+          style="
+            background-image: url('https://images.unsplash.com/photo-1586773860410-80a0b6f1f8b9?auto=format&fit=crop&w=1600&q=80');
+          "
+        >
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-sky-700/60 to-transparent"
+          ></div>
+          <div class="relative max-w-6xl mx-auto px-4 py-20 flex items-center">
+            <div class="text-white max-w-2xl fade-in-up">
+              <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">
+                Dialaw Medical Hospital
+              </h1>
+              <p class="mt-4 text-lg md:text-xl text-sky-100">
+                Votre santé, notre priorité. Soins complets, équipe qualifiée et
+                prise en charge 24h/24.
+              </p>
+              <div class="mt-6 flex gap-3">
+                <button
+                  id="ctaBook"
+                  class="bg-gradient-to-r from-blue-500 to-teal-400 px-5 py-3 rounded-lg font-semibold shadow hover:scale-105 transition"
+                >
+                  Prendre RDV
+                </button>
+                <a
+                  href="#services"
+                  class="px-5 py-3 rounded-lg bg-transparent border border-white/30 hover:bg-white/10 transition"
+                  >Nos services</a
+                >
+              </div>
+            </div>
+            <div class="relative ml-auto">
+              <img
+                src="https://img.icons8.com/?size=80&id=9fXZA5QsIt4D&format=png"
+                alt="Ambiance du spa"
+                class="rounded-2xl shadow-lg hidden md:block px-6 reveal"
+              />
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section À propos -->
+    <section id="apropos" class="py-20 bg-neutral-50 reveal">
+      <div
+        class="max-w-7xl mx-auto px-6 lg:px-12 grid md:grid-cols-2 gap-12 items-center"
+      >
+        <!-- Texte -->
+        <div>
+          <h2 class="text-3xl font-bold text-gray-800 mb-4 fade-in-up">
+            À 
+            <span class=" ">PROPOS</span>
+          </h2>
+          <p class="text-gray-600 leading-relaxed mb-6">
+            Depuis plus de 3 ans à,
+            <strong>Dialaw Medical Hospital</strong> vous invite à découvrir un
+            espace de détente unique, où chaque soin est pensé pour harmoniser
+            le corps et l’esprit.
+          </p>
+          <p class="text-gray-600 leading-relaxed mb-6">
+            Notre institut vous propose une expérience authentique, alliant
+            techniques traditionnelles et bien-être moderne. Notre mission :
+            <em>vous offrir un moment de sérénité totale</em>.
+          </p>
+          <a
+            href="#reservation"
+            class="inline-flex items-center rounded-full bg-gradient-to-r from-sky-700/60 to-transparent text-white px-6 py-3 font-medium hover:scale-105 transition"
+          >
+            Visiter maintenant
+          </a>
+        </div>
+
+        <!-- Image -->
+        <div class="relative ">
+          <img
+            src="https://photo-cdn2.icons8.com/rnLHPijWR5pRVfYV7paS4aWWToQ9Ej33cuegI6_GaCQ/rs:fit:288:448/czM6Ly9pY29uczgu/bW9vc2UtcHJvZC5h/c3NldHMvYXNzZXRz/L2VkaXRvci9tb2Rl/bC8yODEvMDg0NDBi/MmItNjE2ZC00OTFm/LWIwZWQtOGQ1ZDY2/NjMwZWYxLnBuZw.webp"
+            alt="Ambiance du spa"
+            class="rounded-2xl shadow-lg px-6 reveal"
+          />
+          <div
+            class="absolute -bottom-6 -right-6 bg-white shadow-xl rounded-2xl p-4"
+          >
+            <p class="text-purple-600 font-bold text-lg">3+ ans</p>
+            <p class="text-gray-500 text-sm">d’expertise bien-être</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+
+    <!-- Services -->
+    <section id="services" 
+  class="relative py-20 px-10 bg-cover bg-center reveal" 
+  style="background-image: url('https://images.unsplash.com/photo-1586773860410-80a0b6f1f8b9?auto=format&fit=crop&w=1600&q=80');"
+>
+  <!-- Overlay sombre pour améliorer la lisibilité -->
+  <div class="absolute inset-0 bg-gradient-to-r from-sky-700/60 to-transparent reveal"></div>
+
+  <div class="relative z-10">
+    <h1 class="text-5xl font-bold text-center text-white fade-in-up">Nos services médicaux</h1>
+    <p class="text-center text-slate-200 mt-2">
+      Soins spécialisés, consultations et urgences — une prise en charge complète.
+    </p>
+    <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 fade-up">
+        <article class="bg-gradient-to-r from-sky-900/60 to-transparent rounded-xl p-6 shadow card-hover transition">
+          <img
+            src="https://img.icons8.com/fluency/48/000000/stethoscope.png"
+            alt="consultation"
+            class="h-12 w-12"
+          />
+          <h3 class="text-2xl mt-4 font-semibold text-white uppercase">Consultations générales</h3>
+          <p class="text-sm text-slate mt-2 uppercase">
+            Consultations avec médecins généralistes et spécialistes.
+          </p>
+        </article>
+
+        <article class="bg-gradient-to-r from-sky-900/60 to-transparent rounded-xl p-6 shadow card-hover transition">
+          <img
+            src="https://img.icons8.com/fluency/48/heart-with-pulse.png"
+            alt="cardio"
+            class="h-12 w-12"
+          />
+          <h3 class="text-2xl mt-4 font-semibold text-white uppercase">Cardiologie</h3>
+          <p class="text-sm text-slate mt-2 uppercase">
+            Examens et suivi cardiaque, EKG et conseils spécialisés.
+          </p>
+        </article>
+
+        <article class="bg-gradient-to-r from-sky-900/60 to-transparent rounded-xl p-6 shadow card-hover transition">
+          <img
+            src="https://img.icons8.com/?size=100&id=M02m5lDEyOcm&format=png&color=000000"
+            alt="imagerie"
+            class="h-12 w-12"
+          />
+          <h3 class="text-2xl mt-4 font-semibold text-white uppercase">Imagerie & Radiologie</h3>
+          <p class="text-sm text-slate mt-2 uppercase">
+            Radiographies, échographies et analyses d'imagerie.
+          </p>
+        </article>
+
+        <article class="bg-gradient-to-r from-sky-900/60 to-transparent rounded-xl p-6 shadow card-hover transition">
+          <img
+            src="https://img.icons8.com/fluency/48/000000/ambulance.png"
+            alt="urgence"
+            class="h-12 w-12"
+          />
+          <h3 class="text-2xl mt-4 font-semibold text-white uppercase">Urgences 24h</h3>
+          <p class="text-sm text-slate mt-2 uppercase">
+            Prise en charge immédiate, équipe prête à intervenir.
+          </p>
+        </article>
+
+        <article class="bg-gradient-to-r from-sky-900/60 to-transparent rounded-xl p-6 shadow card-hover transition">
+          <img
+            src="https://img.icons8.com/fluency/48/000000/syringe.png"
+            alt="vaccination"
+            class="h-12 w-12"
+          />
+          <h3 class="text-2xl mt-4 font-semibold text-white uppercase">Vaccination</h3>
+          <p class="text-sm text-slate mt-2 uppercase">
+            Vaccins pour adultes et enfants, conseils préventifs.
+          </p>
+        </article>
+
+        <article class="bg-gradient-to-r from-sky-900/60 to-transparent rounded-xl p-6 shadow card-hover transition">
+          <img
+            src="https://img.icons8.com/?size=100&id=VKCyu5T5L6Q7&format=png&color=000000"
+            alt="maternite"
+            class="h-12 w-12"
+          />
+          <h3 class="text-2xl mt-4 font-semibold text-white uppercase">Maternité & Gynécologie</h3>
+          <p class="text-sm text-slate mt-2 uppercase">
+            Suivi prénatal, accouchement et consultations gynécologiques.
+          </p>
+        </article>
+
+        <article class="bg-gradient-to-r from-sky-900/60 to-transparent rounded-xl p-6 shadow card-hover transition">
+          <img
+            src="https://img.icons8.com/ios-filled/50/000000/tooth.png
+"
+            alt="dentaire"
+            class="h-12 w-12"
+          />
+          <h3 class="text-2xl mt-4 font-semibold text-white uppercase">Dental Care</h3>
+          <p class="text-sm text-slate mt-2 uppercase">
+            Soins dentaires et interventions spécialisées.
+          </p>
+        </article>
+
+        <article class="bg-gradient-to-r from-sky-900/60 to-transparent rounded-xl p-6 shadow card-hover transition">
+          <img
+            src="https://img.icons8.com/color/48/hospital-room.png"
+            alt="Hospitalisation"
+            class="h-12 w-12"
+          />
+          <h3 class="text-2xl mt-4 font-semibold text-white uppercase">Hospitalisation</h3>
+          <p class="text-sm text-slate mt-2 uppercase">
+            Chambres confortables et suivi médical personnalisé.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Équipe -->
+    <section
+      id="team"
+      class="max-w-6xl mx-auto px-4 py-16 bg-white rounded-xl shadow-sm reveal"
+    >
+      <h1 class="text-5xl font-bold text-center fade-in-up">Notre équipe</h1>
+      <p class="text-center text-slate-500 mt-2">
+        Médecins, infirmiers et personnels qualifiés à votre service.
+      </p>
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="text-center p-6 bg-gradient-to-r from-sky-700/60 to-transparent  rounded-xl">
+          <img
+            src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=400&q=80"
+            class="mx-auto h-28 w-28 rounded-full object-cover reveal"
+            alt="doc"
+          />
+          <h4 class="mt-4 font-semibold">Dr. A. Sow</h4>
+          <div class="text-sm text-slate-500">Chef de clinique</div>
+        </div>
+        <div class="text-center p-6 bg-gradient-to-r from-sky-700/60 to-transparent  rounded-xl">
+          <img
+            src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=400&q=80"
+            class="mx-auto h-28 w-28 rounded-full object-cover reveal"
+            alt="doc"
+          />
+          <h4 class="mt-4 font-semibold">Dr. M. Fall</h4>
+          <div class="text-sm text-slate-500">Cardiologue</div>
+        </div>
+        <div class="text-center p-6 bg-gradient-to-r from-sky-700/60 to-transparent  rounded-xl">
+          <img
+            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80"
+            class="mx-auto h-28 w-28 rounded-full object-cover reveal"
+            alt="doc"
+          />
+          <h4 class="mt-4 font-semibold">Dr. S. Ba</h4>
+          <div class="text-sm text-slate-500">Gynécologue</div>
+        </div>
+        <div class="text-center p-6 bg-gradient-to-r from-sky-700/60 to-transparent  rounded-xl">
+          <img
+            src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80"
+            class="mx-auto h-28 w-28 rounded-full object-cover reveal"
+            alt="doc"
+          />
+          <h4 class="mt-4 font-semibold">Infirmière E. Ndiaye</h4>
+          <div class="text-sm text-slate-500">Responsable soins</div>
+        </div>
+      </div>
+    </section>
+     <!-- FAQ -->
+<section 
+  id="faq" 
+  class="relative  mx-auto py-20 px-4 md:px-0 bg-cover bg-center reveal"
+  style="background-image: url('https://images.unsplash.com/photo-1588776814546-6e1a7c7aa1e3?auto=format&fit=crop&w=1470&q=80');"
+>
+  <!-- Overlay sombre -->
+  
+  <div
+            class="absolute inset-0 bg-gradient-to-r from-sky-700/60 to-transparent reveal"
+          ></div>
+
+  <div class="relative z-10">
+    <h1 class="text-5xl font-bold text-center text-white fade-in-up p-6 reveal">
+      Questions fréquentes
+    </h1>
+    <div class="space-y-4 max-w-3xl mx-auto fade-up">
+      <div x-data="{ open: false }" class="border rounded-2xl p-4 bg-white/90">
+        <button
+          @click="open=!open"
+          class="w-full text-left font-semibold flex justify-between items-center"
+        >
+          Quels sont les horaires d'ouverture ?
+          <span x-text="open ? '-' : '+'"></span>
+        </button>
+        <p x-show="open" class="mt-2 text-gray-600">
+          Nous sommes ouverts 24h/24 pour tous les services d'urgence et
+          consultations sur rendez-vous.
+        </p>
+      </div>
+
+      <div x-data="{ open: false }" class="border rounded-2xl p-4 bg-white/90">
+        <button
+          @click="open=!open"
+          class="w-full text-left font-semibold flex justify-between items-center"
+        >
+          Comment prendre rendez-vous ?
+          <span x-text="open ? '-' : '+'"></span>
+        </button>
+        <p x-show="open" class="mt-2 text-gray-600">
+          Vous pouvez utiliser notre formulaire en ligne ou nous appeler
+          directement au 77 225 16 75.
+        </p>
+      </div>
+
+      <div x-data="{ open: false }" class="border rounded-2xl p-4 bg-white/90">
+        <button
+          @click="open=!open"
+          class="w-full text-left font-semibold flex justify-between items-center"
+        >
+          Quels services proposez-vous ?
+          <span x-text="open ? '-' : '+'"></span>
+        </button>
+        <p x-show="open" class="mt-2 text-gray-600">
+          Consultations générales, pédiatrie, cardiologie, imagerie,
+          radiologie et soins spécialisés.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- Rendez-vous Widget -->
+    <section id="appointment" class="max-w-4xl mx-auto px-4 py-16 reveal">
+      <div class="bg-white rounded-xl shadow p-6">
+        <h1 class="text-5xl font-bold fade-in-up">Prendre rendez-vous</h1>
+        <p class="text-slate-500 mt-1">
+          Remplissez le formulaire ci-dessous — validation en temps réel.
+        </p>
+        <form
+          id="appointForm"
+          class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4"
+        >
+          <input
+            required
+            name="name"
+            id="name"
+            placeholder="Votre nom"
+            class="p-3 border rounded"
+          />
+          <input
+            required
+            name="phone"
+            id="phone"
+            placeholder="Téléphone"
+            class="p-3 border rounded"
+          />
+          <input
+            type="email"
+            name="email"
+            id="email"
+            placeholder="Email"
+            class="p-3 border rounded md:col-span-2"
+          />
+          <select
+            name="practitioner"
+            id="practitioner"
+            class="p-3 border rounded"
+          >
+            <option>Choisir un praticien</option>
+            <option>Dr. A. Sow — Généraliste</option>
+            <option>Dr. M. Fall — Cardiologue</option>
+            <option>Dr. S. Ba — Gynécologue</option>
+          </select>
+          <select name="type" id="type" class="p-3 border rounded">
+            <option>Type de consultation</option>
+            <option>Consultation standard</option>
+            <option>Urgence</option>
+            <option>Suivi</option>
+          </select>
+          <input type="date" name="date" id="date" class="p-3 border rounded" />
+          <input type="time" name="time" id="time" class="p-3 border rounded" />
+          <textarea
+            name="notes"
+            id="notes"
+            placeholder="Informations complémentaires"
+            class="p-3 border rounded md:col-span-2"
+          ></textarea>
+          <div class="md:col-span-2 flex items-center justify-between">
+            <div class="text-sm text-slate-500">
+              Heures d'ouverture : Ouvert 24h/24
+            </div>
+            <div class="flex gap-3">
+              <button
+                type="submit"
+                class="bg-gradient-to-r from-blue-500 to-teal-400 text-white px-4 py-2 rounded"
+              >
+                Valider
+              </button>
+              <button
+                type="button"
+                id="resetBtn"
+                class="px-4 py-2 border rounded"
+              >
+                Effacer
+              </button>
+            </div>
+          </div>
+        </form>
+        <div id="formMsg" class="mt-4 text-sm text-green-600 hidden">
+          Votre demande a été reçue. Nous vous contacterons bientôt.
+        </div>
+      </div>
+    </section>
+   
+
+
+    <!-- Contact & Localisation -->
+    <section id="contact" class="max-w-6xl mx-auto px-4 py-16 reveal">
+      <div class="grid md:grid-cols-2 gap-8 items-start">
+        <div class="bg-white rounded-xl p-6 shadow">
+          <h3 class="text-xl font-semibold">Coordonnées</h3>
+          <ul class="mt-4 space-y-3 text-sm text-slate-600">
+            <li><strong>Adresse:</strong> Toubab Dialao</li>
+            <li><strong>Mail:</strong> contact@gmail.com</li>
+            <li>
+              <strong>Téléphone:</strong>
+              <a href="tel:+221772251675" class="text-sky-600">77 225 16 75</a>
+            </li>
+            <li><strong>Horaires:</strong> Ouvert 24h/24</li>
+          </ul>
+          <div class="mt-6 flex gap-3">
+            <a href="#" class="text-blue-600 hover:scale-110 transition"
+              ><img
+                src="https://img.icons8.com/ios-filled/40/000000/facebook-new.png"
+                alt="fb"
+            /></a>
+            <a href="#" class="text-pink-600 hover:scale-110 transition"
+              ><img
+                src="https://img.icons8.com/ios-filled/40/000000/instagram-new.png"
+                alt="ig"
+            /></a>
+            <a href="#" class="text-sky-400 hover:scale-110 transition"
+              ><img
+                src="https://img.icons8.com/ios-filled/40/000000/twitter.png"
+                alt="tw"
+            /></a>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl p-0 overflow-hidden shadow">
+          <iframe
+            class="w-full h-72"
+            frameborder="0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Toubab%20Dialao&output=embed"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-8">
+      <div
+        class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4"
+      >
+        <div>
+          <div class="font-semibold">Dialaw Medical Hospital</div>
+          <div class="text-sm text-slate-300">
+            © <span id="year"></span> — Mentions légales
+          </div>
+        </div>
+        <div class="flex gap-6 items-center">
+          <a href="#home" class="hover:underline">Accueil</a>
+          <a href="#services" class="hover:underline">Services</a>
+          <a href="#contact" class="hover:underline">Contact</a>
+          <a
+            href="#appointment"
+            class="bg-gradient-to-r from-blue-500 to-teal-400 px-3 py-2 rounded hover:opacity-95"
+            >Prendre RDV</a
+          >
+        </div>
+        <div class="text-sm text-slate-300">
+          Téléphone:
+          <a href="tel:+221772251675" class="hover:underline">77 225 16 75</a>
+        </div>
+      </div>
+    </footer>
+
+    <button
+      id="toTop"
+      class="fixed right-4 bottom-6 bg-sky-600 text-white p-3 rounded-full shadow hidden"
+    >
+      ↑
+    </button>
+
+    <script>
+      // header scroll effect
+      const header = document.getElementById("siteHeader");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 20) header.classList.add("bg-white", "shadow");
+        else header.classList.remove("bg-white", "shadow");
+        // show toTop
+        document
+          .getElementById("toTop")
+          .classList.toggle("hidden", window.scrollY < 300);
+      });
+
+      // mobile menu
+      document
+        .getElementById("hamburger")
+        .addEventListener("click", () =>
+          document.getElementById("mobileMenu").classList.toggle("hidden")
+        );
+
+      // open booking modal (simple scroll to appointment)
+      ["bookTop", "bookMobile", "ctaBook", "bookTop"].forEach((id) => {
+        try {
+          document
+            .getElementById(id)
+            .addEventListener("click", () => (location.href = "#appointment"));
+        } catch (e) {}
+      });
+
+      // appointment form
+      const form = document.getElementById("appointForm");
+      const msg = document.getElementById("formMsg");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        // basic validation
+        const name = document.getElementById("name").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const date = document.getElementById("date").value;
+        if (!name || !phone || !date) {
+          alert("Veuillez compléter les champs requis (nom, téléphone, date).");
+          return;
+        }
+        msg.classList.remove("hidden");
+        form.reset();
+        setTimeout(() => msg.classList.add("hidden"), 6000);
+      });
+      document
+        .getElementById("resetBtn")
+        .addEventListener("click", () => form.reset());
+
+      // back to top
+      document
+        .getElementById("toTop")
+        .addEventListener("click", () =>
+          window.scrollTo({ top: 0, behavior: "smooth" })
+        );
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      //SCRIPT FADE-UP -->
+
+      const faders = document.querySelectorAll(".fade-up");
+      const appearOptions = { threshold: 0.2 };
+      const appearOnScroll = new IntersectionObserver(function (
+        entries,
+        observer
+      ) {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("show");
+          observer.unobserve(entry.target);
+        });
+      },
+      appearOptions);
+      faders.forEach((fader) => appearOnScroll.observe(fader));
+
+      // Sélectionnez tous les liens avec un href commençant par #
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault(); // Empêche le comportement par défaut
+          const targetId = this.getAttribute("href"); // Récupère l'ID de la cible
+          const targetElement = document.querySelector(targetId); // Sélectionne l'élément cible
+
+          if (targetElement) {
+            // Défilement fluide vers l'élément cible
+            targetElement.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+        // --- Révélation douce au scroll ---
+      const reveals = document.querySelectorAll(".reveal");
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.12 }
+      );
+      reveals.forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

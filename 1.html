@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dialaw Medical Hospital — Clinique</title>
+    <meta
+      name="description"
+      content="Dialaw Medical Hospital — Clinique 24h/24. Prise de RDV en ligne, services médicaux, équipe professionnelle."
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .fade-in-up {
+        animation: fadeInUp 0.6s ease forwards;
+      }
+      .nav-transition {
+        transition: background-color 0.3s, box-shadow 0.3s;
+      }
+      .card-hover:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 30px rgba(2, 6, 23, 0.08);
+      }
+    </style>
+  </head>
+  <body
+    class="antialiased text-slate-800 bg-gradient-to-b from-white to-slate-50"
+  >
+    <!-- Header -->
+    <header
+      id="siteHeader"
+      class="fixed w-full z-50 nav-transition bg-white/90 backdrop-blur"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-4">
+          <img
+            src="https://img.icons8.com/fluency/48/000000/hospital-2.png"
+            alt="logo"
+            class="h-10 w-10"
+          />
+          <div>
+            <div class="font-bold">Dialaw Medical Hospital</div>
+            <div class="text-xs text-slate-500">Soins 24h — Toubab Dialao</div>
+          </div>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm">
+          <a href="#home" class="hover:underline">Accueil</a>
+          <a href="#about" class="hover:underline">À propos</a>
+          <a href="#gallery" class="hover:underline">Galerie</a>
+          <a href="#services" class="hover:underline">Services</a>
+          <a href="#team" class="hover:underline">Équipe</a>
+          <a href="#contact" class="hover:underline">Contact</a>
+          <a href="tel:+221772251675" class="font-medium text-slate-800"
+            >📞 77 225 16 75</a
+          >
+          <button
+            id="bookTop"
+            class="ml-3 bg-sky-600 text-white px-4 py-2 rounded-lg shadow hover:scale-105 transition"
+          >
+            Prendre RDV
+          </button>
+        </nav>
+
+        <button id="hamburger" class="md:hidden p-2 rounded bg-white shadow">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            fill="none"
+            class="text-slate-800"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+      </div>
+      <div id="mobileMenu" class="hidden bg-white shadow-md">
+        <div class="px-4 py-4 flex flex-col gap-3">
+          <a href="#home">Accueil</a>
+          <a href="#about">À propos</a>
+          <a href="#gallery">Galerie</a>
+          <a href="#services">Services</a>
+          <a href="#team">Équipe</a>
+          <a href="#contact">Contact</a>
+          <a href="tel:+221772251675" class="font-medium">📞 77 225 16 75</a>
+          <button
+            id="bookMobile"
+            class="mt-2 bg-sky-600 text-white px-4 py-2 rounded"
+          >
+            Prendre RDV
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="pt-24">
+      <div class="relative overflow-hidden">
+        <div
+          class="h-96 bg-cover bg-center"
+          style="
+            background-image: url('https://images.unsplash.com/photo-1584438784894-089d6a62b8d6?auto=format&fit=crop&w=1600&q=80');
+          "
+        >
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-sky-900/60 to-transparent"
+          ></div>
+          <div class="relative max-w-6xl mx-auto px-4 py-20 flex items-center">
+            <div class="text-white max-w-2xl fade-in-up">
+              <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">
+                Dialaw Medical Hospital
+              </h1>
+              <p class="mt-4 text-lg md:text-xl text-sky-100">
+                Votre santé, notre priorité. Soins complets, équipe qualifiée et
+                prise en charge 24h/24.
+              </p>
+              <div class="mt-6 flex gap-3">
+                <button
+                  id="ctaBook"
+                  class="bg-white text-sky-700 px-5 py-3 rounded-lg font-semibold shadow hover:scale-105 transition"
+                >
+                  Prendre RDV
+                </button>
+                <a
+                  href="#services"
+                  class="px-5 py-3 rounded-lg bg-transparent border border-white/30 hover:bg-white/10 transition"
+                  >Nos services</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- À propos -->
+    <section id="about" class="py-16 bg-white">
+      <div
+        class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center"
+      >
+        <img
+          src="https://lh3.googleusercontent.com/gps-cs-s/AC9h4nqfiPrwG9wbDP7MxmqVu0ZUF1d9SLVm0wZxUEbuIv2Ym8NRifdBdQyW2Q-Uz2scE76WbqAH8R1ttajDaW-_Eo406hxzBgQLXSfjwf4pEyE_ROqpdhQSAV1Yh6Ym4prRdlXL6l-Tww=s680-w680-h510-rw"
+          class="rounded-xl shadow-lg"
+          alt="Clinique"
+        />
+        <div>
+          <h2 class="text-2xl font-bold mb-4">À propos de notre clinique</h2>
+          <p class="text-slate-600 leading-relaxed mb-3">
+            Située à Toubab Dialao, notre clinique offre des soins modernes et
+            un accueil chaleureux. Nous sommes ouverts 24h/24 pour répondre à
+            vos besoins médicaux urgents et planifiés.
+          </p>
+          <p class="text-slate-600 leading-relaxed">
+            Notre mission est d’apporter des soins de qualité, accessibles et
+            humains, grâce à une équipe pluridisciplinaire dévouée.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galerie -->
+    <section id="gallery" class="py-16 bg-slate-50">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 class="text-2xl font-bold text-center mb-10">Galerie</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          <img
+            src="https://lh3.googleusercontent.com/gps-cs-s/AC9h4nqfiPrwG9wbDP7MxmqVu0ZUF1d9SLVm0wZxUEbuIv2Ym8NRifdBdQyW2Q-Uz2scE76WbqAH8R1ttajDaW-_Eo406hxzBgQLXSfjwf4pEyE_ROqpdhQSAV1Yh6Ym4prRdlXL6l-Tww=s680-w680-h510-rw"
+            class="rounded-xl shadow hover:scale-105 transition"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1580281780460-82d353dfd6a5?auto=format&fit=crop&w=800&q=80"
+            class="rounded-xl shadow hover:scale-105 transition"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1584467735871-bd6ce2f1a2f4?auto=format&fit=crop&w=800&q=80"
+            class="rounded-xl shadow hover:scale-105 transition"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-16 bg-white">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 class="text-2xl font-bold text-center mb-10">
+          Nos Services Médicaux
+        </h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="p-6 bg-slate-50 rounded-xl shadow card-hover text-center">
+            <img
+              src="https://img.icons8.com/color/48/stethoscope.png"
+              class="mx-auto mb-4"
+            />
+            <h3 class="font-semibold mb-2">Consultations</h3>
+            <p class="text-slate-600 text-sm">
+              Médecine générale et spécialisée pour tous les âges.
+            </p>
+          </div>
+          <div class="p-6 bg-slate-50 rounded-xl shadow card-hover text-center">
+            <img
+              src="https://img.icons8.com/color/48/ambulance.png"
+              class="mx-auto mb-4"
+            />
+            <h3 class="font-semibold mb-2">Urgences</h3>
+            <p class="text-slate-600 text-sm">
+              Service d’urgence disponible 24h/24 et 7j/7.
+            </p>
+          </div>
+          <div class="p-6 bg-slate-50 rounded-xl shadow card-hover text-center">
+            <img
+              src="https://img.icons8.com/color/48/hospital-room.png"
+              class="mx-auto mb-4"
+            />
+            <h3 class="font-semibold mb-2">Hospitalisation</h3>
+            <p class="text-slate-600 text-sm">
+              Chambres confortables et suivi médical personnalisé.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-16 bg-slate-50">
+      <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10">
+        <div>
+          <h2 class="text-2xl font-bold mb-6">Contact & Localisation</h2>
+          <p class="mb-2">📍 Adresse : Toubab Dialao</p>
+          <p class="mb-2">
+            📞 Téléphone :
+            <a href="tel:+221772251675" class="text-sky-600 font-semibold"
+              >77 225 16 75</a
+            >
+          </p>
+          <p class="mb-2">⏰ Horaires : Ouvert 24h/24</p>
+          <div class="flex gap-4 mt-4">
+            <a href="#"
+              ><img src="https://img.icons8.com/fluency/30/facebook-new.png"
+            /></a>
+            <a href="#"
+              ><img src="https://img.icons8.com/fluency/30/instagram-new.png"
+            /></a>
+            <a href="#"
+              ><img src="https://img.icons8.com/fluency/30/twitter.png"
+            /></a>
+          </div>
+        </div>
+        <div>
+          <iframe
+            class="w-full h-72 rounded-xl shadow"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3858.432!2d-17.080!3d14.350!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z14zMzUnMA==!5e0!3m2!1sfr!2ssn!4v1630000000000"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulaire de RDV -->
+    <section id="appointment" class="py-16 bg-white">
+      <div class="max-w-3xl mx-auto px-4">
+        <h2 class="text-2xl font-bold text-center mb-8">Prendre Rendez-vous</h2>
+        <form class="grid gap-6 bg-slate-50 p-8 rounded-xl shadow">
+          <input
+            type="text"
+            placeholder="Nom complet"
+            class="p-3 rounded border focus:ring-2 focus:ring-sky-500"
+            required
+          />
+          <input
+            type="email"
+            placeholder="Email"
+            class="p-3 rounded border focus:ring-2 focus:ring-sky-500"
+            required
+          />
+          <input
+            type="tel"
+            placeholder="Téléphone"
+            class="p-3 rounded border focus:ring-2 focus:ring-sky-500"
+            required
+          />
+          <input
+            type="date"
+            class="p-3 rounded border focus:ring-2 focus:ring-sky-500"
+            required
+          />
+          <select
+            class="p-3 rounded border focus:ring-2 focus:ring-sky-500"
+            required
+          >
+            <option>Choisir un praticien</option>
+            <option>Dr. Ndiaye</option>
+            <option>Dr. Diop</option>
+            <option>Dr. Sow</option>
+          </select>
+          <button
+            class="bg-sky-600 text-white px-6 py-3 rounded-lg shadow hover:scale-105 transition"
+          >
+            Envoyer la demande
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-200 py-6 text-center">
+      <p>&copy; 2025 Dialaw Medical Hospital. Tous droits réservés.</p>
+      <a href="#home" class="block mt-2 text-sky-400 hover:underline"
+        >↑ Retour en haut</a
+      >
+    </footer>
+
+    <script>
+      const hamburger = document.getElementById("hamburger");
+      const mobileMenu = document.getElementById("mobileMenu");
+      hamburger.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+    </script>
+  </body>
+</html>
